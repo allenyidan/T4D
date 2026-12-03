@@ -1,0 +1,12 @@
+Task,Clips,Questions,Frames min,Frames mean,Frames max,Duration sec min,Duration sec mean,Duration sec max
+Absolute distance,193,193,4,13.5,40,1.4,6.8,19.4
+Absolute speed,260,260,4,10.7,41,1.5,4.8,20.0
+Distance trend,500,500,5,9.7,39,2.0,4.3,19.0
+Relative size,500,500,30,82.5,145,14.5,40.7,72.0
+Relative speed,291,291,27,72.8,129,13.0,35.9,64.0
+Object counting,100,406,39,40.1,41,19.0,19.5,20.0
+Camera displacement,200,200,10,10.0,10,8.7,9.0,9.2
+Camera rotation,200,200,10,10.0,10,8.6,9.0,9.2
+Perspective matching,500,500,16,16.0,16,5.0,5.0,5.0
+Egocentric contact,200,200,16,16.0,16,15.0,15.0,15.0
+All,2944,3250,4,31.2,145,1.4,15.8,72.0
