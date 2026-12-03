@@ -2,7 +2,7 @@
 
 T4D studies how multimodal large language models understand dynamic 3D scenes over time. **T4D-Bench** evaluates dynamic spatial intelligence across six dimensions, with 10 tasks and 3,250 expert-reviewed question-answer pairs.
 
-📄 [Paper PDF](paper.pdf) · 🌐 [Homepage](https://allenyidan.github.io/T4D/)
+📄 [Paper (TBD)] · 🌐 [Homepage](https://allenyidan.github.io/T4D/)
 
 ## T4D-Bench at a glance
 
