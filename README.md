@@ -2,8 +2,6 @@
 
 **T4D** studies how multimodal large language models (MLLMs) understand dynamic 3D scenes over time. This upload-ready project folder contains the paper, its main figures, and machine-readable result tables.
 
-[Paper PDF](paper.pdf)
-
 <p align="center">
   <img src="assets/teaser.png" alt="T4D overview" width="100%">
 </p>
@@ -12,7 +10,7 @@
 
 Yidan Zhang¹, Zeyu Jin¹*, Ruiyang Wu¹*, Mutian Xu¹, Anran Lin¹˒², Xu Yan³, Dave Zhenyu Chen³, Xiaoguang Han¹˒²†
 
-¹ CUHKSZ SSE · ² SLAI · ³ Huawei Noah's Ark Lab
+¹ SSE,CUHKSZ · ² SLAI · ³ Huawei Noah's Ark Lab
 
 *Equal contribution. †Corresponding author.*
 
