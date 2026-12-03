@@ -1,7 +1,8 @@
-# T4D: Comprehending the Dynamic World with MLLMs
+T4D: Comprehending the Dynamic World with MLLMs
 
 **T4D** studies how multimodal large language models (MLLMs) understand dynamic 3D scenes over time. This upload-ready project folder contains the paper, its main figures, and machine-readable result tables.
 
+[Paper PDF](paper.pdf)
 
 <p align="center">
   <img src="assets/teaser.png" alt="T4D overview" width="100%">
@@ -9,9 +10,9 @@
 
 ## Authors
 
-Yidan Zhang¹˒², Zeyu Jin¹˒²*, Ruiyang Wu¹˒²*, Mutian Xu¹˒², Anran Lin¹˒³, Xu Yan⁴, Dave Zhenyu Chen⁴, Xiaoguang Han²˒¹†
+Yidan Zhang¹, Zeyu Jin¹*, Ruiyang Wu¹*, Mutian Xu¹, Anran Lin¹˒², Xu Yan³, Dave Zhenyu Chen³, Xiaoguang Han¹˒²†
 
-¹ SSE, CUHKSZ · ² FNii-Shenzhen · ³ SLAI · ⁴ Huawei Noah's Ark Lab
+¹ CUHKSZ SSE · ² SLAI · ³ Huawei Noah's Ark Lab
 
 *Equal contribution. †Corresponding author.*
 
