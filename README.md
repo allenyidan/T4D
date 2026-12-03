@@ -1,33 +1,63 @@
 # T4D: Comprehending the Dynamic World with MLLMs
 
-**T4D** studies how multimodal large language models (MLLMs) understand dynamic 3D scenes over time. This upload-ready project folder contains the paper, its main figures, and machine-readable result tables.
+T4D studies how multimodal large language models (MLLMs) understand dynamic 3D scenes over time. It introduces **T4D-Bench**, a benchmark for reasoning about object motion, changing spatial relations, moving observers, and cross-view understanding.
 
-<p align="center">
-  <img src="assets/teaser.png" alt="T4D overview" width="100%">
-</p>
+[Paper PDF](paper.pdf)
 
 ## Authors
 
 Yidan Zhang¹, Zeyu Jin¹*, Ruiyang Wu¹*, Mutian Xu¹, Anran Lin¹˒², Xu Yan³, Dave Zhenyu Chen³, Xiaoguang Han¹˒²†
 
-¹ SSE,CUHKSZ · ² SLAI · ³ Huawei Noah's Ark Lab
+¹ SSE, CUHKSZ · ² SLAI · ³ Huawei Noah Research Institute
 
 *Equal contribution. †Corresponding author.*
 
-## What is T4D?
+## T4D at a glance
 
-Understanding a changing scene requires reasoning jointly about space and time. T4D organizes dynamic spatial intelligence into six dimensions and introduces **T4D-Bench**, a benchmark with **10 tasks** and **3,250 expert-reviewed question-answer pairs**.
+<p align="center">
+  <img src="assets/teaser.png" alt="T4D overview" width="100%">
+</p>
 
-The benchmark tasks cover:
+## Figure 2. T4D-Bench results
 
-- **Metric scale:** absolute distance and camera displacement
-- **Object kinematics:** absolute speed, relative speed, and object counting
-- **Relational dynamics:** distance trends and egocentric contact
-- **Observer decoupling:** camera motion and world-frame reasoning
-- **Perspective transfer:** matching information across egocentric and exocentric views
-- **Spatiotemporal memory:** maintaining object identity and relations over time
+<p align="center">
+  <img src="assets/radar_open_models.png" alt="Open-source general models" width="32%">
+  <img src="assets/radar_proprietary_models.png" alt="Proprietary general models" width="32%">
+  <img src="assets/radar_spatial_models.png" alt="Spatial MLLMs" width="32%">
+  <br>
+  Open-source general models · Proprietary general models · Spatial MLLMs
+</p>
 
-The accompanying **T4D network** combines Qwen3-VL-4B with frozen SpatialTrackerV2 3D trajectories. **Position-Addressed 4D Fusion (PAF)** links trajectory tokens to image locations, and **Trajectory-Aligned Training (TAP)** trains the model to use trajectory information for spatial answers.
+## Benchmark design: six dimensions
+
+T4D-Bench organizes dynamic spatial intelligence into six dimensions and evaluates them with **10 tasks** and **3,250 expert-reviewed question-answer pairs**.
+
+<p align="center">
+  <img src="assets/taxonomy.png" alt="Six dimensions of dynamic spatial intelligence" width="82%">
+</p>
+
+| Dimension | What it evaluates |
+| --- | --- |
+| **D1 · Metric scale** | Distances and camera displacement in physical units |
+| **D2 · Object kinematics** | Object motion, speed, and counting |
+| **D3 · Relational dynamics** | How spatial relations change over time |
+| **D4 · Observer decoupling** | Object motion and position under a moving camera |
+| **D5 · Perspective transfer** | Matching spatial information across viewpoints |
+| **D6 · Spatiotemporal memory** | Tracking identities and relations over time |
+
+### Ten benchmark tasks
+
+The tasks instantiate these six dimensions, with some tasks probing multiple dimensions.
+
+<p align="center">
+  <img src="assets/benchmark_overview.png" alt="Examples of the ten T4D-Bench tasks" width="92%">
+</p>
+
+Task counts and clip statistics are available in [benchmark_task_stats.csv](tables/benchmark_task_stats.csv).
+
+## Method
+
+The T4D network combines Qwen3-VL-4B with frozen SpatialTrackerV2 3D trajectories. **Position-Addressed 4D Fusion (PAF)** links trajectory tokens to image locations. **Trajectory-Aligned Training (TAP)** trains the model to use trajectory information when answering spatial questions.
 
 ## Results
 
@@ -36,9 +66,9 @@ The accompanying **T4D network** combines Qwen3-VL-4B with frozen SpatialTracker
 | T4D-Bench overall | **61.0** | 49.1, strongest same-data fine-tuned specialist |
 | VSI-Bench average | **69.38** | 60.9, VLM-3R published result |
 
-VSI-Bench baseline results are from the cited publication and were not rerun under the T4D evaluation setup. Full scores are provided in [tables/vsi_bench_results.csv](tables/vsi_bench_results.csv).
+VSI-Bench baseline results are from the cited publication and were not rerun under the T4D evaluation setup. Full results: [T4D-Bench models](tables/t4d_bench_results.csv) · [VSI-Bench](tables/vsi_bench_results.csv).
 
-### T4D-Bench ablations
+### Ablations
 
 | Variant | Overall |
 | --- | ---: |
@@ -49,19 +79,11 @@ VSI-Bench baseline results are from the cited publication and were not rerun und
 | Without Stage B | 55.3 |
 | Without Stage A and B | 52.5 |
 
-Download the complete per-task results: [T4D-Bench model results](tables/t4d_bench_results.csv) · [Ablations](tables/t4d_ablation_results.csv).
+Full per-task results: [ablation table](tables/t4d_ablation_results.csv).
 
-## T4D-Bench task overview
+## Data and code
 
-<p align="center">
-  <img src="assets/benchmark_overview.png" alt="Examples of the ten T4D-Bench tasks" width="88%">
-</p>
-
-Full task-level counts and clip statistics are available in [tables/benchmark_task_stats.csv](tables/benchmark_task_stats.csv).
-
-## Paper and release links
-
-The arXiv link, code, model weights, and dataset links can be added here when they are publicly available.
+The paper describes an automated pipeline that produces T4D-Bench and approximately 600K training QA pairs. Links to code, model weights, and data can be added here when they are publicly available.
 
 ## Citation
 
