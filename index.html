@@ -25,6 +25,7 @@
     .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
     .button { display:inline-flex; align-items:center; padding:10px 15px; border:1px solid #cbd5e4; border-radius:7px; background:#fff; font-size:.9rem; font-weight:750; }
     .button.primary { color:#fff; background:var(--blue); border-color:var(--blue); }
+    .button.disabled { color:#788397; background:#edf0f4; border-color:#edf0f4; cursor:default; }
     .hero-figure { margin:0; }
     .hero-figure img { width:100%; display:block; border-radius:9px; box-shadow:0 18px 48px #283d671b; }
     .caption { margin:9px 0 0; color:var(--muted); font-size:.84rem; }
@@ -80,7 +81,6 @@
 <body>
   <header class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="logo" href="#top">T4D</a>
-    <div class="links"><a href="#benchmark">Benchmark</a><a href="#results">Figure 2</a><a href="#dimensions">Six dimensions</a><a href="README.md">README</a></div>
   </nav></header>
 
   <main id="top">
@@ -94,7 +94,7 @@
             <div class="buttons">
               <a class="button primary" href="paper.pdf">Read the paper</a>
               <a class="button" href="https://github.com/allenyidan/T4D">GitHub repository</a>
-              <a class="button" href="#benchmark">Explore T4D-Bench (TBD)</a>
+              <span class="button disabled" aria-disabled="true">Explore T4D-Bench (TBD)</span>
             </div>
           </div>
           <figure class="hero-figure"><img src="assets/teaser.png" alt="Overview of the T4D method and benchmark"><figcaption class="caption">T4D combines visual evidence with 3D trajectories for dynamic scene reasoning.</figcaption></figure>
