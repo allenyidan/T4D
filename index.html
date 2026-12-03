@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="T4D-Bench evaluates dynamic spatial intelligence in multimodal large language models.">
+  <title>T4D — Dynamic Spatial Intelligence</title>
+  <style>
+    :root { --ink:#17253e; --muted:#5c6b82; --blue:#315ad7; --pale:#edf2ff; --line:#dfe6f0; --paper:#fff; --soft:#f7f9fc; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { width:min(1080px,calc(100% - 44px)); margin:auto; }
+    .top { border-bottom:1px solid var(--line); }
+    nav { height:68px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
+    .logo { font-size:1.25rem; font-weight:850; letter-spacing:-.06em; }
+    .links { display:flex; gap:24px; color:var(--muted); font-size:.9rem; font-weight:650; }
+    .hero { padding:74px 0 56px; background:linear-gradient(120deg,#f4f7ff 0%,#fff 73%); }
+    .hero-grid { display:grid; grid-template-columns:.92fr 1.08fr; gap:44px; align-items:center; }
+    .kicker { color:var(--blue); font-size:.75rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { max-width:630px; margin:13px 0 18px; font-size:clamp(2.5rem,5vw,4.4rem); line-height:1.04; letter-spacing:-.065em; }
+    .intro { max-width:580px; color:var(--muted); font-size:1.08rem; }
+    .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
+    .button { display:inline-flex; align-items:center; padding:10px 15px; border:1px solid #cbd5e4; border-radius:7px; background:#fff; font-size:.9rem; font-weight:750; }
+    .button.primary { color:#fff; background:var(--blue); border-color:var(--blue); }
+    .hero-figure { margin:0; }
+    .hero-figure img { width:100%; display:block; border-radius:9px; box-shadow:0 18px 48px #283d671b; }
+    .caption { margin:9px 0 0; color:var(--muted); font-size:.84rem; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); margin-top:36px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .metric { padding:16px 18px 16px 0; }
+    .metric + .metric { border-left:1px solid var(--line); padding-left:22px; }
+    .metric b { display:block; font-size:1.55rem; letter-spacing:-.04em; line-height:1.25; }
+    .metric span { color:var(--muted); font-size:.84rem; }
+    section { padding:76px 0; }
+    section.tint { background:var(--soft); }
+    .section-head { display:grid; grid-template-columns:.78fr 1.22fr; gap:40px; align-items:end; margin-bottom:30px; }
+    .eyebrow { color:var(--blue); font-size:.74rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h2 { margin:5px 0 0; font-size:clamp(1.9rem,3.4vw,2.7rem); line-height:1.12; letter-spacing:-.05em; }
+    .section-head p { margin:0; max-width:610px; color:var(--muted); }
+    .figure2 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start; }
+    .chart { margin:0; padding:14px 12px 12px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+    .chart img { display:block; width:100%; height:auto; }
+    .chart figcaption { padding:5px 4px 0; font-size:.87rem; font-weight:700; }
+    .taxonomy-layout { display:grid; grid-template-columns:.72fr 1.28fr; gap:42px; align-items:center; }
+    .taxonomy-layout img { display:block; width:100%; height:auto; }
+    .taxonomy-copy p { color:var(--muted); margin:13px 0 0; }
+    .dimension-list { display:grid; grid-template-columns:1fr 1fr; gap:0 22px; margin-top:23px; }
+    .dimension { display:grid; grid-template-columns:38px 1fr; gap:9px; padding:12px 0; border-top:1px solid var(--line); }
+    .dimension .num { color:var(--blue); font-size:.78rem; font-weight:850; letter-spacing:.04em; }
+    .dimension strong { display:block; font-size:.9rem; line-height:1.35; }
+    .dimension span { display:block; color:var(--muted); font-size:.82rem; line-height:1.45; margin-top:3px; }
+    .tasks { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+    .task-copy p { color:var(--muted); }
+    .task-points { display:flex; flex-wrap:wrap; gap:8px; margin-top:19px; }
+    .pill { padding:6px 10px; border-radius:99px; background:var(--pale); color:#294db2; font-size:.82rem; font-weight:700; }
+    .task-link { display:inline-block; margin-top:12px; color:var(--blue); font-weight:750; }
+    .closing { padding:32px 0; text-align:center; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+    .closing p { margin:5px 0; }
+    footer { padding:16px 0 25px; color:#8792a4; text-align:center; font-size:.8rem; }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 32px,600px); }
+      nav { height:auto; min-height:62px; align-items:flex-start; flex-direction:column; justify-content:center; padding:12px 0; gap:6px; }
+      .links { gap:15px; flex-wrap:wrap; font-size:.82rem; }
+      .hero { padding:48px 0 38px; }
+      .hero-grid,.section-head,.taxonomy-layout,.tasks { grid-template-columns:1fr; gap:22px; }
+      .hero-grid { gap:27px; }
+      section { padding:52px 0; }
+      .section-head { margin-bottom:23px; }
+      .figure2 { grid-template-columns:1fr; gap:12px; }
+      .chart { display:grid; grid-template-columns:130px 1fr; align-items:center; gap:12px; }
+      .chart img { width:130px; }
+      .dimension-list { gap:0 12px; }
+      .taxonomy-layout img { max-width:520px; margin:auto; }
+    }
+    @media(max-width:430px) { .metrics { grid-template-columns:1fr; } .metric,.metric + .metric { padding:11px 0; border-left:0; } .metric + .metric { border-top:1px solid var(--line); } .dimension-list { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Main navigation">
+    <a class="logo" href="#top">T4D</a>
+    <div class="links"><a href="#benchmark">Benchmark</a><a href="#results">Figure 2</a><a href="#dimensions">Six dimensions</a><a href="README.md">README</a></div>
+  </nav></header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">Dynamic spatial intelligence</div>
+            <h1>Comprehending the Dynamic World with MLLMs</h1>
+            <p class="intro">T4D studies how multimodal large language models understand changing 3D scenes—tracking objects, motion, spatial relations, and moving observers over time.</p>
+            <div class="buttons">
+              <a class="button primary" href="paper.pdf">Read the paper</a>
+              <a class="button" href="https://github.com/allenyidan/T4D">GitHub repository</a>
+              <a class="button" href="#benchmark">Explore T4D-Bench (TBD)</a>
+            </div>
+          </div>
+          <figure class="hero-figure"><img src="assets/teaser.png" alt="Overview of the T4D method and benchmark"><figcaption class="caption">T4D combines visual evidence with 3D trajectories for dynamic scene reasoning.</figcaption></figure>
+        </div>
+        <div class="metrics" aria-label="T4D-Bench at a glance">
+          <div class="metric"><b>6</b><span>dimensions of spatial intelligence</span></div>
+          <div class="metric"><b>10</b><span>benchmark tasks</span></div>
+          <div class="metric"><b>3,250</b><span>expert-reviewed question-answer pairs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" id="benchmark">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The benchmark</div><h2>Evaluate understanding that unfolds over time.</h2></div>
+          <p>T4D-Bench is built to test more than what a model can recognize in one frame. Its tasks probe whether a model can measure, track, compare, and reason as the scene and viewpoint change.</p>
+        </div>
+        <div class="tasks">
+          <div class="task-copy">
+            <h3>One benchmark, six complementary abilities</h3>
+            <p>Ten tasks cover dynamic 3D reasoning from physical scale to long-term spatial memory. Together, they provide a structured view of where current MLLMs succeed and where they still struggle.</p>
+            <div class="task-points"><span class="pill">Metric reasoning</span><span class="pill">Object motion</span><span class="pill">Changing relations</span><span class="pill">Moving observers</span><span class="pill">Viewpoint transfer</span><span class="pill">Temporal memory</span></div>
+            <a class="task-link" href="tables/benchmark_task_stats.csv">View benchmark task statistics →</a>
+          </div>
+          <div><div class="eyebrow">Benchmark design</div><p class="intro">The six dimensions are evaluated through ten tasks and 3,250 expert-reviewed question-answer pairs, spanning both object-centered and observer-centered reasoning.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Model evaluation</div><h2>Figure 2 · T4D-Bench results</h2></div>
+          <p>Performance profiles across three model groups show how dynamic spatial capabilities vary by model family and evaluation dimension.</p>
+        </div>
+        <div class="figure2">
+          <figure class="chart"><img src="assets/radar_open_models.png" alt="Results for open-source general models"><figcaption>Open-source general models</figcaption></figure>
+          <figure class="chart"><img src="assets/radar_proprietary_models.png" alt="Results for proprietary general models"><figcaption>Proprietary general models</figcaption></figure>
+          <figure class="chart"><img src="assets/radar_spatial_models.png" alt="Results for spatial MLLMs"><figcaption>Spatial MLLMs</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tint" id="dimensions">
+      <div class="wrap taxonomy-layout">
+        <img src="assets/taxonomy.png" alt="Taxonomy diagram showing six dimensions of T4D-Bench">
+        <div class="taxonomy-copy">
+          <div class="eyebrow">Benchmark taxonomy</div>
+          <h2>Six dimensions, one dynamic world.</h2>
+          <p>The taxonomy separates core challenges in dynamic spatial understanding while keeping them connected to the same evolving 3D scene.</p>
+          <div class="dimension-list">
+            <div class="dimension"><span class="num">D1</span><div><strong>Metric scale</strong><span>Distances and camera displacement in physical units.</span></div></div>
+            <div class="dimension"><span class="num">D2</span><div><strong>Object kinematics</strong><span>Object motion, speed, and counting.</span></div></div>
+            <div class="dimension"><span class="num">D3</span><div><strong>Relational dynamics</strong><span>How spatial relations change over time.</span></div></div>
+            <div class="dimension"><span class="num">D4</span><div><strong>Observer decoupling</strong><span>Motion and position under a moving camera.</span></div></div>
+            <div class="dimension"><span class="num">D5</span><div><strong>Perspective transfer</strong><span>Matching spatial information across viewpoints.</span></div></div>
+            <div class="dimension"><span class="num">D6</span><div><strong>Spatiotemporal memory</strong><span>Tracking identities and relations over time.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap closing">
+      <p><strong>Yidan Zhang, Zeyu Jin*, Ruiyang Wu*, Mutian Xu, Anran Lin, Xu Yan, Dave Zhenyu Chen, Xiaoguang Han†</strong></p>
+      <p>SSE, CUHKSZ · SLAI · Huawei Noah Research Institute</p>
+      <p>* Equal contribution · † Corresponding author</p>
+    </div>
+  </main>
+  <footer><div class="wrap">T4D · Comprehending the Dynamic World with MLLMs</div></footer>
+</body>
+</html>
