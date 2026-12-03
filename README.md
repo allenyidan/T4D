@@ -1,4 +1,4 @@
-#T4D: Comprehending the Dynamic World with MLLMs
+# T4D: Comprehending the Dynamic World with MLLMs
 
 **T4D** studies how multimodal large language models (MLLMs) understand dynamic 3D scenes over time. This upload-ready project folder contains the paper, its main figures, and machine-readable result tables.
 
