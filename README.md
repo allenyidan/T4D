@@ -2,7 +2,6 @@
 
 **T4D** studies how multimodal large language models (MLLMs) understand dynamic 3D scenes over time. This upload-ready project folder contains the paper, its main figures, and machine-readable result tables.
 
-[Paper PDF](paper.pdf)
 
 <p align="center">
   <img src="assets/teaser.png" alt="T4D overview" width="100%">
