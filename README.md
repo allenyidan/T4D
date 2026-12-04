@@ -49,8 +49,9 @@ The matrix compares how existing benchmarks cover the six dimensions of dynamic 
 
 ## TODO
 
-- [ ] Open-source the T4D-Bench benchmark.
-- [ ] Open-source the T4D code.
+- [ ] arXiv paper
+- [ ] Benchmark
+- [ ] T4D code
 
 ## Authors
 
